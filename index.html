@@ -15,7 +15,7 @@
      * si detecta una versión previa almacenada en localStorage.
      */
     (function enforceLatestVersion() {
-      const APP_VERSION = '2026.12.17-v16';
+      const APP_VERSION = '2026.12.17-v17';
       try {
         const storedVersion = localStorage.getItem('cecyte_invitacion_version');
         if (storedVersion && storedVersion !== APP_VERSION) {
@@ -420,6 +420,91 @@
         </div>
       </section>
 
+      <!-- 3. WELCOME MESSAGE -->
+      <section class="reveal mt-6 sm:mt-8 bg-cream-light/80 rounded-2xl p-5 sm:p-7 border border-gold/25 shadow-sm">
+        <h2 class="text-lg sm:text-xl md:text-2xl font-extrabold text-burgundy mb-2.5">
+          Estimadas y estimados todos:
+        </h2>
+        <p class="text-base sm:text-lg text-gray-800 leading-relaxed font-medium">
+          Al finalizar la reunión de trabajo programada para el <strong class="text-forest font-bold">jueves 17 de diciembre de 2026</strong> les hacemos la más cordial invitación para compartir un momento con quienes colaboramos en los planteles y áreas del <strong class="text-forest font-bold">CECyTE Oaxaca</strong>:
+        </p>
+      </section>
+
+      <!-- 4. EVENT DETAILS: FECHA & HORA ROW + LUGAR FULL-WIDTH ROW -->
+      <section class="reveal mt-6 space-y-4">
+        <!-- Row 1: Fecha & Hora -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 bg-white rounded-2xl border border-gold/30 shadow-sm overflow-hidden">
+          <!-- Fecha -->
+          <div class="p-5 flex items-center gap-4 sm:border-r border-gold/50 hover:bg-cream-light/60 transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-burgundy/10 text-burgundy flex items-center justify-center flex-shrink-0">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="3" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+                <rect x="7" y="14" width="2" height="2" fill="currentColor" />
+                <rect x="11" y="14" width="2" height="2" fill="currentColor" />
+                <rect x="15" y="14" width="2" height="2" fill="currentColor" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-burgundy">Fecha:</h3>
+              <p class="text-base sm:text-lg font-bold text-gray-900 leading-snug mt-0.5">
+                Jueves 17 de diciembre de 2026
+              </p>
+            </div>
+          </div>
+
+          <!-- Hora -->
+          <div class="p-5 flex items-center gap-4 border-t sm:border-t-0 border-gold/50 hover:bg-cream-light/60 transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-burgundy/10 text-burgundy flex items-center justify-center flex-shrink-0">
+              <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="9" />
+                <polyline points="12 7 12 12 15.5 14" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-base font-extrabold text-burgundy">Hora:</h3>
+              <p class="text-xl sm:text-2xl font-extrabold text-gray-900 leading-tight mt-0.5">
+                15:00 <span class="text-base font-bold">horas.</span>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: Dedicated Full-Width Lugar Card -->
+        <div class="bg-white rounded-2xl border border-gold/40 shadow-sm p-5 sm:p-6 hover:bg-cream-light/50 transition-colors">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="flex items-start sm:items-center gap-4">
+              <div class="w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-burgundy/10 text-burgundy flex items-center justify-center flex-shrink-0 p-3">
+                <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                  <ellipse cx="12" cy="21.5" rx="6" ry="1.3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                </svg>
+              </div>
+              <div>
+                <h3 class="text-base font-extrabold text-burgundy">Lugar:</h3>
+                <p class="text-lg sm:text-xl font-extrabold text-forest leading-tight mt-0.5">Azul Cielo Oaxaca</p>
+                <p class="text-sm sm:text-base text-gray-700 mt-1 leading-snug">
+                  De Analco 1113, 68270 Tlalixtac de Cabrera, Oax.
+                </p>
+              </div>
+            </div>
+
+            <a
+              href="https://maps.app.goo.gl/k4uHGwewiukXJnYi7"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-center gap-2 text-sm font-bold text-white bg-burgundy hover:bg-burgundy-light px-5 py-3 rounded-xl shadow-md hover:shadow-lg transition-all duration-200 flex-shrink-0 transform hover:-translate-y-0.5"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+              <span>Ver en Google Maps</span>
+            </a>
+          </div>
+        </div>
       <!-- 5. COST & GASTRONOMY CARD (TWO LINES WITH BURGUNDY BORDER) -->
       <section class="reveal mt-5 bg-cream hover:bg-cream-dark/70 rounded-2xl p-4 sm:p-5 border-2 border-burgundy/25 hover:border-burgundy transition-all duration-300 shadow-sm hover:shadow-md">
         <div class="flex items-center gap-3 sm:gap-4">
@@ -612,9 +697,10 @@
     </svg>
   </div>
 
-  <!-- FLOATING CHRISTMAS AUDIO PLAYER (CONNECTED TO musica_navidad.mp3) -->
-  <audio id="bgMusicAudio" src="musica_navidad.mp3" loop preload="auto"></audio>
+  <!-- Pista MP3 Navideña (We Wish You a Merry Christmas) -->
+  <audio id="bgChristmasAudio" src="musica_navidad.mp3" loop preload="auto"></audio>
 
+  <!-- FLOATING CHRISTMAS MUSIC PLAYER -->
   <div class="fixed bottom-4 right-4 z-50 flex items-center gap-2 bg-forest/95 backdrop-blur-md text-white px-3.5 py-2.5 rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.3)] border border-gold/50 transition-all duration-300">
     <!-- Play / Pause Button -->
     <button
@@ -665,182 +751,154 @@
     </div>
   </div>
 
-  <!-- INTERACTIVE SCRIPTS: SNOW CANVAS, COUNTDOWN, SCROLL REVEAL & WEB AUDIO CHRISTMAS BOSSA NOVA -->
+  <!-- INTERACTIVE SCRIPTS: SNOW CANVAS, SCROLL REVEAL & MP3 AUDIO PLAYER -->
   <script>
     /**
-     * 1. REVELADO VISUAL INMEDIATO Y ANIMADO (SOLUCIONA TEXTO INVISIBLE)
+     * 1. CANVAS SNOWFLAKES & GOLDEN SPARKLES ANIMATION
      */
-    function initRevealAnimations() {
-      const revealEls = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              observer.unobserve(entry.target);
-            }
-          });
-        }, { threshold: 0.05 });
-
-        revealEls.forEach((el) => observer.observe(el));
-      }
-      // Respaldo garantizado: hace visible todo el contenido en 250ms
-      setTimeout(() => {
-        revealEls.forEach((el) => el.classList.add('visible'));
-      }, 250);
-    }
-
-    /**
-     * 2. ANIMACIÓN DE NIEVE Y DESTELLOS DORADOS EN CANVAS
-     */
-    function initSnowCanvas() {
+    (function initSnowCanvas() {
       const canvas = document.getElementById('snowCanvas');
-      if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      let width = (canvas.width = window.innerWidth);
-      let height = (canvas.height = window.innerHeight);
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
 
       window.addEventListener('resize', () => {
         width = canvas.width = window.innerWidth;
         height = canvas.height = window.innerHeight;
       });
 
-      const particles = Array.from({ length: 38 }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        r: Math.random() * 2.6 + 1.1,
-        vy: Math.random() * 0.65 + 0.25,
-        vx: (Math.random() - 0.5) * 0.4,
-        gold: Math.random() > 0.65,
-        alpha: Math.random() * 0.55 + 0.25
-      }));
+      const particleCount = Math.min(55, Math.floor((width * height) / 22000));
+      const particles = [];
 
-      function drawSnow() {
-        ctx.clearRect(0, 0, width, height);
-        for (const p of particles) {
-          p.y += p.vy;
-          p.x += p.vx;
-          if (p.y > height) {
-            p.y = -6;
-            p.x = Math.random() * width;
-          }
-          if (p.x > width) p.x = 0;
-          if (p.x < 0) p.x = width;
-
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fillStyle = p.gold
-            ? `rgba(197, 155, 56, ${p.alpha})`
-            : `rgba(255, 255, 255, ${p.alpha + 0.2})`;
-          ctx.fill();
-        }
-        requestAnimationFrame(drawSnow);
-      }
-      drawSnow();
-    }
-
-    /**
-     * 3. REPRODUCTOR MP3 NATIVO PARA musica_navidad.mp3
-     */
-    class ChristmasAudioPlayer {
-      constructor() {
-        this.audio = document.getElementById('bgMusicAudio');
-        this.isPlaying = false;
-        this.volume = 0.65;
-        if (this.audio) {
-          this.audio.volume = this.volume;
-        }
-      }
-
-      async start() {
-        if (!this.audio || this.isPlaying) return false;
-        try {
-          this.audio.volume = this.volume;
-          await this.audio.play();
-          this.isPlaying = true;
-          return true;
-        } catch (err) {
-          this.isPlaying = false;
-          return false;
-        }
-      }
-
-      stop() {
-        if (!this.audio) return;
-        this.audio.pause();
-        this.isPlaying = false;
-      }
-
-      setVolume(val) {
-        this.volume = Math.max(0, Math.min(1, val));
-        if (this.audio) {
-          this.audio.volume = this.volume;
-        }
-      }
-    }
-
-    // Initialize visuals and audio player on DOM ready
-    document.addEventListener('DOMContentLoaded', () => {
-      initRevealAnimations();
-      initSnowCanvas();
-
-      const musicPlayer = new ChristmasAudioPlayer();
-      const toggleBtn = document.getElementById('musicToggleBtn');
-      const iconPlay = document.getElementById('iconPlay');
-      const iconPause = document.getElementById('iconPause');
-      const eqBars = document.getElementById('eqBars');
-      const musicSubText = document.getElementById('musicSubText');
-      const volumeSlider = document.getElementById('volumeSlider');
-
-      function updatePlayerUI(playing) {
-        if (playing) {
-          iconPlay.classList.add('hidden');
-          iconPause.classList.remove('hidden');
-          eqBars.classList.add('eq-playing');
-          musicSubText.textContent = 'Sonando ahora';
-        } else {
-          iconPlay.classList.remove('hidden');
-          iconPause.classList.add('hidden');
-          eqBars.classList.remove('eq-playing');
-          musicSubText.textContent = 'Pausado • Toca para sonar';
-        }
-      }
-
-      if (musicPlayer.audio) {
-        musicPlayer.audio.addEventListener('error', () => {
-          musicSubText.textContent = 'Sube musica_navidad.mp3';
+      for (let i = 0; i < particleCount; i++) {
+        const isGold = Math.random() > 0.45;
+        particles.push({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          radius: isGold ? (Math.random() * 2.2 + 1) : (Math.random() * 3 + 1.5),
+          speedY: Math.random() * 0.65 + 0.25,
+          speedX: (Math.random() - 0.5) * 0.4,
+          drift: Math.random() * Math.PI * 2,
+          isGold,
+          opacity: Math.random() * 0.55 + 0.25
         });
       }
 
-      toggleBtn.addEventListener('click', async (e) => {
-        e.stopPropagation();
-        if (musicPlayer.isPlaying) {
-          musicPlayer.stop();
-          updatePlayerUI(false);
-        } else {
-          const started = await musicPlayer.start();
-          updatePlayerUI(started);
-        }
-      });
+      function animateParticles() {
+        ctx.clearRect(0, 0, width, height);
+        for (const p of particles) {
+          p.drift += 0.015;
+          p.y += p.speedY;
+          p.x += p.speedX + Math.sin(p.drift) * 0.25;
 
-      volumeSlider.addEventListener('input', (e) => {
-        e.stopPropagation();
-        musicPlayer.setVolume(parseFloat(e.target.value));
-      });
+          if (p.y > height + 10) {
+            p.y = -10;
+            p.x = Math.random() * width;
+          }
+          if (p.x > width + 10) p.x = -10;
+          if (p.x < -10) p.x = width + 10;
 
-      // Auto-start on first user interaction anywhere on the page
-      let autoStarted = false;
-      async function handleFirstInteraction() {
-        if (!autoStarted && !musicPlayer.isPlaying) {
-          autoStarted = true;
-          const started = await musicPlayer.start();
-          updatePlayerUI(started);
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          if (p.isGold) {
+            ctx.fillStyle = `rgba(197, 155, 56, ${p.opacity})`;
+          } else {
+            ctx.fillStyle = `rgba(255, 255, 255, ${p.opacity + 0.2})`;
+          }
+          ctx.fill();
         }
+        requestAnimationFrame(animateParticles);
       }
+      animateParticles();
+    })();
 
-      document.addEventListener('click', handleFirstInteraction, { once: true });
-      document.addEventListener('touchstart', handleFirstInteraction, { once: true });
+    /**
+     * 2. STAGGERED SCROLL REVEAL ANIMATION
+     */
+    (function initReveal() {
+      const reveals = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, idx) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => {
+              entry.target.classList.add('visible');
+            }, idx * 70);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+
+      reveals.forEach(el => observer.observe(el));
+    })();
+
+    /**
+     * 3. REPRODUCTOR MP3 NAVIDEÑO (SIN TRONIDOS NI SINTETIZADOR)
+     */
+    const bgAudio = document.getElementById('bgChristmasAudio');
+    const toggleBtn = document.getElementById('musicToggleBtn');
+    const iconPlay = document.getElementById('iconPlay');
+    const iconPause = document.getElementById('iconPause');
+    const eqBars = document.getElementById('eqBars');
+    const musicSubText = document.getElementById('musicSubText');
+    const volumeSlider = document.getElementById('volumeSlider');
+
+    bgAudio.volume = parseFloat(volumeSlider.value);
+
+    function updatePlayerUI(playing) {
+      if (playing) {
+        iconPlay.classList.add('hidden');
+        iconPause.classList.remove('hidden');
+        eqBars.classList.add('eq-playing');
+        musicSubText.textContent = 'Sonando ahora';
+      } else {
+        iconPlay.classList.remove('hidden');
+        iconPause.classList.add('hidden');
+        eqBars.classList.remove('eq-playing');
+        musicSubText.textContent = 'Pausado • Toca para sonar';
+      }
+    }
+
+    function playChristmasMusic() {
+      const playPromise = bgAudio.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => updatePlayerUI(true))
+          .catch(() => updatePlayerUI(false));
+      }
+    }
+
+    function pauseChristmasMusic() {
+      bgAudio.pause();
+      updatePlayerUI(false);
+    }
+
+    toggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (bgAudio.paused) {
+        playChristmasMusic();
+      } else {
+        pauseChristmasMusic();
+      }
     });
+
+    volumeSlider.addEventListener('input', (e) => {
+      e.stopPropagation();
+      bgAudio.volume = parseFloat(e.target.value);
+    });
+
+    // Arranque suave al primer toque o clic del usuario en la invitación
+    let autoStarted = false;
+    function handleFirstInteraction() {
+      if (!autoStarted && bgAudio.paused) {
+        autoStarted = true;
+        playChristmasMusic();
+      }
+      document.removeEventListener('click', handleFirstInteraction);
+      document.removeEventListener('touchstart', handleFirstInteraction);
+    }
+
+    document.addEventListener('click', handleFirstInteraction, { once: true });
+    document.addEventListener('touchstart', handleFirstInteraction, { once: true });
   </script>
 </body>
 </html>
