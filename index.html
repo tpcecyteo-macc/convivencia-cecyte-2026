@@ -15,7 +15,7 @@
      * si detecta una versión previa almacenada en localStorage.
      */
     (function enforceLatestVersion() {
-      const APP_VERSION = '2026.12.17-v18';
+      const APP_VERSION = '2026.12.17-v19';
       try {
         const storedVersion = localStorage.getItem('cecyte_invitacion_version');
         if (storedVersion && storedVersion !== APP_VERSION) {
@@ -896,26 +896,37 @@
       }
     });
     bgAudio.addEventListener('canplaythrough', () => {
-      if (bgAudio.paused && !autoStarted) {
+      if (bgAudio.paused) {
         playChristmasMusic();
       }
     }, { once: true });
 
-    // Respaldo: arranque suave al primer toque, clic o desplazamiento si el navegador bloquea el autoplay
-    let autoStarted = false;
-    function handleFirstInteraction() {
-      if (!autoStarted && bgAudio.paused) {
-        autoStarted = true;
-        playChristmasMusic();
+    // Desbloquear y arrancar la música en cualquier toque o clic real en la pantalla
+    function unlockAudioOnGesture() {
+      if (!bgAudio.paused) {
+        cleanupGestureListeners();
+        return;
       }
-      document.removeEventListener('click', handleFirstInteraction);
-      document.removeEventListener('touchstart', handleFirstInteraction);
-      window.removeEventListener('scroll', handleFirstInteraction);
+      const p = bgAudio.play();
+      if (p !== undefined) {
+        p.then(() => {
+          updatePlayerUI(true);
+          cleanupGestureListeners();
+        }).catch(() => {
+          // Mantener listeners activos hasta lograr un toque válido
+        });
+      }
     }
 
-    document.addEventListener('click', handleFirstInteraction, { once: true });
-    document.addEventListener('touchstart', handleFirstInteraction, { once: true });
-    window.addEventListener('scroll', handleFirstInteraction, { once: true, passive: true });
+    function cleanupGestureListeners() {
+      document.removeEventListener('pointerdown', unlockAudioOnGesture, true);
+      document.removeEventListener('touchstart', unlockAudioOnGesture, true);
+      document.removeEventListener('click', unlockAudioOnGesture, true);
+    }
+
+    document.addEventListener('pointerdown', unlockAudioOnGesture, true);
+    document.addEventListener('touchstart', unlockAudioOnGesture, true);
+    document.addEventListener('click', unlockAudioOnGesture, true);
   </script>
 </body>
 </html>
