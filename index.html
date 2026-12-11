@@ -15,7 +15,7 @@
      * si detecta una versión previa almacenada en localStorage.
      */
     (function enforceLatestVersion() {
-      const APP_VERSION = '2026.12.17-v19';
+      const APP_VERSION = '2026.12.17-v25';
       try {
         const storedVersion = localStorage.getItem('cecyte_invitacion_version');
         if (storedVersion && storedVersion !== APP_VERSION) {
@@ -77,7 +77,7 @@
     }
   </script>
   <style>
-    /* Custom subtle textures, animations & Bossa Nova equalizer */
+    /* Custom subtle textures, animations & equalizer */
     html {
       scroll-behavior: smooth;
     }
@@ -109,11 +109,6 @@
     @keyframes shimmerGold {
       0% { background-position: -200% center; }
       100% { background-position: 200% center; }
-    }
-
-    @keyframes pulseSoft {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.03); }
     }
 
     .animate-sway {
@@ -148,7 +143,7 @@
       transform: translateY(0);
     }
 
-    /* Equalizer bars for Bossa Nova player */
+    /* Equalizer bars for music player */
     @keyframes eqBar {
       0%, 100% { height: 4px; }
       50% { height: 16px; }
@@ -161,6 +156,25 @@
     /* Ribbon shadow */
     .ribbon-banner {
       filter: drop-shadow(0 8px 16px rgba(122, 14, 34, 0.25));
+    }
+
+    /* Double-door center opening animation */
+    #doorLeft, #doorRight {
+      transition: transform 1.05s cubic-bezier(0.77, 0, 0.175, 1);
+      will-change: transform;
+    }
+    #welcomeCover.doors-open #doorLeft {
+      transform: translateX(-100%);
+    }
+    #welcomeCover.doors-open #doorRight {
+      transform: translateX(100%);
+    }
+    #centerSealBtn {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+    #welcomeCover.doors-open #centerSealBtn {
+      transform: scale(0.8);
+      opacity: 0;
     }
 
     /* Custom scrollbar */
@@ -177,6 +191,70 @@
   </style>
 </head>
 <body class="min-h-screen relative selection:bg-burgundy selection:text-white">
+
+  <!-- Portada de Bienvenida con Apertura de Tarjeta por Enmedio (compatible con zoom móvil) -->
+  <div id="welcomeCover" class="fixed top-0 left-0 w-screen h-[100dvh] z-[60] flex items-center justify-center overflow-hidden touch-manipulation cursor-pointer select-none">
+    <!-- Hoja Izquierda de la Tarjeta -->
+    <div id="doorLeft" class="absolute inset-y-0 left-0 w-1/2 bg-gradient-to-br from-forest-dark via-forest to-forest-dark border-r-2 border-gold shadow-[10px_0_35px_rgba(0,0,0,0.55)] overflow-hidden">
+      <div class="w-full h-full paper-texture opacity-40"></div>
+      <!-- Marco interior sutil izquierdo -->
+      <div class="absolute inset-y-4 left-4 right-2 border-y border-l border-gold/30 rounded-l-2xl pointer-events-none"></div>
+    </div>
+
+    <!-- Hoja Derecha de la Tarjeta -->
+    <div id="doorRight" class="absolute inset-y-0 right-0 w-1/2 bg-gradient-to-bl from-forest-dark via-forest to-forest-dark border-l-2 border-gold shadow-[-10px_0_35px_rgba(0,0,0,0.55)] overflow-hidden">
+      <div class="w-full h-full paper-texture opacity-40"></div>
+      <!-- Marco interior sutil derecho -->
+      <div class="absolute inset-y-4 right-4 left-2 border-y border-r border-gold/30 rounded-r-2xl pointer-events-none"></div>
+    </div>
+
+    <!-- Sello Central Interactivo que abre ambas hojas -->
+    <button
+      id="centerSealBtn"
+      type="button"
+      aria-label="Abrir invitación"
+      class="relative z-10 group flex flex-col items-center justify-center focus:outline-none cursor-pointer touch-manipulation px-4"
+    >
+      <!-- Medallón / Sello Institucional en Guinda y Oro -->
+      <div class="w-60 h-60 sm:w-72 sm:h-72 rounded-full bg-gradient-to-br from-burgundy-light via-burgundy to-burgundy-dark p-1.5 shadow-[0_20px_55px_rgba(0,0,0,0.65)] ring-4 ring-gold/40 group-hover:scale-105 group-active:scale-95 transition-transform duration-300">
+        <div class="w-full h-full rounded-full border-2 border-gold-light/80 flex flex-col items-center justify-center p-4 sm:p-5 text-center relative overflow-hidden">
+          <!-- Logotipo CECyTE Oaxaca en medallón blanco sutil (un solo tono de verde) -->
+          <div class="inline-flex items-center gap-2 bg-white/95 px-3 py-1.5 rounded-full shadow-md border border-gold/50 mb-2">
+            <svg class="w-8 h-6 flex-shrink-0" viewBox="0 0 260 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logotipo CECyTE Oaxaca">
+              <path d="M 94 108 C 56 132, 42 154, 54 162 C 66 170, 114 152, 166 118 C 216 86, 244 58, 226 56 C 212 54, 184 62, 154 76" stroke="#F37021" stroke-width="11" stroke-linecap="round" fill="none"/>
+              <path d="M 10 21 C 28 28, 38 38, 41 44 C 35 66, 37 96, 48 122 C 47 123.5, 45 123.5, 43.5 122 C 20 97, 8 62, 10 21 Z" fill="#198A3E"/>
+              <path d="M 19 12 C 46 11, 68 15, 81 20 C 89 41, 88 66, 79 86 C 78 87.5, 76.5 87.5, 75.5 86 C 59 56, 41 31, 19 13.5 C 18 12.8, 18.2 12, 19 12 Z" fill="#198A3E"/>
+              <path d="M 92 18 C 118 23, 141 35, 156 52 C 158.5 55, 158 58.5, 155 61 C 133 77, 108 88, 82 94 C 80 94.5, 79 93, 80 91 C 92 67, 96 42, 91 19.5 C 90.8 18.4, 91.2 17.8, 92 18 Z" fill="#198A3E"/>
+              <path d="M 172 58 C 169 83, 172 110, 182 135 C 182.8 136.8, 181.8 138, 179.8 138 C 142 138, 108 125, 84 102 C 82.8 100.8, 83.2 99, 85 98.5 C 116 92, 145 78, 170 57.2 C 171.2 56.2, 172.2 56.8, 172 58 Z" fill="#198A3E"/>
+              <path d="M 101 122 C 132 141, 169 148, 207 143 C 208.8 142.8, 209.5 144.2, 208.2 145.5 C 193 158, 176 167, 158 172 C 130 163, 110 146, 99 124 C 98.3 122.6, 99.6 121.2, 101 122 Z" fill="#198A3E"/>
+              <path d="M 248 111 C 249 139, 237 166, 215 184 C 199 184, 184 180, 172 173 C 170.5 172.2, 170.8 170.5, 172.5 170 C 204 160, 229 139, 246 110.5 C 246.8 109.2, 248 109.6, 248 111 Z" fill="#198A3E"/>
+              <path d="M 96 107 C 56 132, 42 154, 54 162 C 67 170, 118 151, 172 114 L 195 98" stroke="#F37021" stroke-width="11" stroke-linecap="round" fill="none"/>
+              <circle cx="200" cy="95" r="11" fill="#198A3E"/>
+            </svg>
+            <div class="leading-none text-left">
+              <div class="text-xs sm:text-sm font-extrabold tracking-tight text-[#F37021]">CECyTE</div>
+              <div class="text-[9px] sm:text-[10px] font-bold text-[#58595B] text-right -mt-0.5">Oaxaca</div>
+            </div>
+          </div>
+
+          <span class="text-[10px] sm:text-xs font-semibold tracking-wider text-gold-light/95">
+            Bachillerato Tecnológico
+          </span>
+
+          <h2 class="font-serifTitle italic font-bold text-3xl sm:text-4xl text-white mt-1 leading-none drop-shadow">
+            Convivencia
+          </h2>
+          <span class="text-xs sm:text-sm font-bold text-gold-pale tracking-widest mt-1">
+            2026
+          </span>
+
+          <div class="mt-3 inline-flex items-center gap-1.5 bg-gold-pale/95 text-forest-dark font-extrabold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow-md group-hover:bg-white transition-colors">
+            <span>Abrir Invitación</span>
+          </div>
+        </div>
+      </div>
+    </button>
+  </div>
 
   <!-- Background Snowflakes & Golden Sparkles Canvas -->
   <canvas id="snowCanvas" class="fixed inset-0 pointer-events-none z-10 w-full h-full"></canvas>
@@ -263,11 +341,10 @@
 
       <!-- 1. INSTITUTIONAL HEADER -->
       <header class="reveal flex flex-col md:flex-row items-center justify-center gap-4 md:gap-6 pt-2 pb-6 border-b border-gold/30">
-        <!-- Official CECyTE Oaxaca Logo SVG matching logo cecyte2_2.png -->
+        <!-- Official CECyTE Oaxaca Logo SVG -->
         <div class="flex items-center gap-3">
           <svg class="w-16 h-12 sm:w-20 sm:h-14 flex-shrink-0" viewBox="0 0 260 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logotipo CECyTE Oaxaca">
             <defs>
-              <!-- Green leaf gradients from lime (#7AC143) to deep forest green (#007934) -->
               <linearGradient id="cecyteLeaf1" x1="12" y1="20" x2="48" y2="122" gradientUnits="userSpaceOnUse">
                 <stop offset="0%" stop-color="#0A8A3E"/>
                 <stop offset="55%" stop-color="#229B47"/>
@@ -298,7 +375,6 @@
                 <stop offset="55%" stop-color="#199242"/>
                 <stop offset="100%" stop-color="#007934"/>
               </linearGradient>
-              <!-- Radial green sphere gradient -->
               <radialGradient id="cecyteSphere" cx="42%" cy="38%" r="58%">
                 <stop offset="0%" stop-color="#9BD35A"/>
                 <stop offset="55%" stop-color="#299E49"/>
@@ -306,39 +382,39 @@
               </radialGradient>
             </defs>
 
-            <!-- Back half of orange elliptical orbit (passes behind center leaves) -->
+            <!-- Back half of orange elliptical orbit -->
             <path d="M 94 108 C 56 132, 42 154, 54 162 C 66 170, 114 152, 166 118 C 216 86, 244 58, 226 56 C 212 54, 184 62, 154 76"
                   stroke="#F37021" stroke-width="10.5" stroke-linecap="round" fill="none"/>
 
-            <!-- Piece 1: Leftmost curved vertical sickle -->
+            <!-- Piece 1 -->
             <path d="M 10 21 C 28 28, 38 38, 41 44 C 35 66, 37 96, 48 122 C 47 123.5, 45 123.5, 43.5 122 C 20 97, 8 62, 10 21 Z"
                   fill="url(#cecyteLeaf1)"/>
 
-            <!-- Piece 2: Top-left diagonal curved wedge -->
+            <!-- Piece 2 -->
             <path d="M 19 12 C 46 11, 68 15, 81 20 C 89 41, 88 66, 79 86 C 78 87.5, 76.5 87.5, 75.5 86 C 59 56, 41 31, 19 13.5 C 18 12.8, 18.2 12, 19 12 Z"
                   fill="url(#cecyteLeaf2)"/>
 
-            <!-- Piece 3: Top-center rounded triangular sail -->
+            <!-- Piece 3 -->
             <path d="M 92 18 C 118 23, 141 35, 156 52 C 158.5 55, 158 58.5, 155 61 C 133 77, 108 88, 82 94 C 80 94.5, 79 93, 80 91 C 92 67, 96 42, 91 19.5 C 90.8 18.4, 91.2 17.8, 92 18 Z"
                   fill="url(#cecyteLeaf3)"/>
 
-            <!-- Piece 4: Middle concave sail -->
+            <!-- Piece 4 -->
             <path d="M 172 58 C 169 83, 172 110, 182 135 C 182.8 136.8, 181.8 138, 179.8 138 C 142 138, 108 125, 84 102 C 82.8 100.8, 83.2 99, 85 98.5 C 116 92, 145 78, 170 57.2 C 171.2 56.2, 172.2 56.8, 172 58 Z"
                   fill="url(#cecyteLeaf4)"/>
 
-            <!-- Piece 5: Bottom-center crescent -->
+            <!-- Piece 5 -->
             <path d="M 101 122 C 132 141, 169 148, 207 143 C 208.8 142.8, 209.5 144.2, 208.2 145.5 C 193 158, 176 167, 158 172 C 130 163, 110 146, 99 124 C 98.3 122.6, 99.6 121.2, 101 122 Z"
                   fill="url(#cecyteLeaf5)"/>
 
-            <!-- Piece 6: Bottom-right upward tip -->
+            <!-- Piece 6 -->
             <path d="M 248 111 C 249 139, 237 166, 215 184 C 199 184, 184 180, 172 173 C 170.5 172.2, 170.8 170.5, 172.5 170 C 204 160, 229 139, 246 110.5 C 246.8 109.2, 248 109.6, 248 111 Z"
                   fill="url(#cecyteLeaf6)"/>
 
-            <!-- Front foreground arc of orange orbit passing over Piece 4 & Piece 5 -->
+            <!-- Front foreground arc of orange orbit -->
             <path d="M 96 107 C 56 132, 42 154, 54 162 C 67 170, 118 151, 172 114 L 195 98"
                   stroke="#F37021" stroke-width="11" stroke-linecap="round" fill="none"/>
 
-            <!-- Green 3D Sphere on the right side of the orange ring -->
+            <!-- Green 3D Sphere -->
             <circle cx="200" cy="95" r="11" fill="url(#cecyteSphere)" stroke="#0A7A38" stroke-width="1.2"/>
           </svg>
           <div class="leading-none">
@@ -402,13 +478,10 @@
           <div class="h-[2px] flex-1 bg-gradient-to-r from-transparent via-gold to-gold"></div>
           <!-- Holly SVG -->
           <svg class="w-16 h-9 flex-shrink-0" viewBox="0 0 80 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <!-- Left Holly Leaf -->
             <path d="M38 22 C28 12, 16 10, 6 16 C12 20, 12 24, 6 28 C16 32, 28 30, 38 22 Z" fill="#1B662A" stroke="#0C3D16" stroke-width="1"/>
             <path d="M38 22 L12 21" stroke="#62A844" stroke-width="1.2"/>
-            <!-- Right Holly Leaf -->
             <path d="M42 22 C52 12, 64 10, 74 16 C68 20, 68 24, 74 28 C64 32, 52 30, 42 22 Z" fill="#1B662A" stroke="#0C3D16" stroke-width="1"/>
             <path d="M42 22 L68 21" stroke="#62A844" stroke-width="1.2"/>
-            <!-- 3 Red Berries -->
             <circle cx="40" cy="18" r="4.5" fill="#9E1128"/>
             <circle cx="38.5" cy="16.5" r="1.2" fill="#FF9AA8"/>
             <circle cx="35.5" cy="24.5" r="4.2" fill="#7A0E22"/>
@@ -505,10 +578,11 @@
             </a>
           </div>
         </div>
+      </section>
+
       <!-- 5. COST & GASTRONOMY CARD (TWO LINES WITH BURGUNDY BORDER) -->
       <section class="reveal mt-5 bg-cream hover:bg-cream-dark/70 rounded-2xl p-4 sm:p-5 border-2 border-burgundy/25 hover:border-burgundy transition-all duration-300 shadow-sm hover:shadow-md">
         <div class="flex items-center gap-3 sm:gap-4">
-          <!-- Cutlery Circle Icon -->
           <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full bg-burgundy text-white flex items-center justify-center flex-shrink-0 shadow-md p-2.5">
             <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="currentColor" viewBox="0 0 24 24">
               <path d="M11 9H9V2H7v7H5V2H3v7c0 2.12 1.66 3.84 3.75 3.97V22h2.5v-9.03C11.34 12.84 13 11.12 13 9V2h-2v7zm5-3v8h2.5v8H21V2c-2.76 0-5 2.24-5 4z"/>
@@ -530,7 +604,7 @@
 
       <!-- 6. INTERACTIVE ACTION CARDS: MENU & CONFIRMATION FORM -->
       <section class="reveal mt-5 space-y-4">
-        <!-- Menu Link Card (with Burgundy Border) -->
+        <!-- Menu Link Card -->
         <a
           href="https://azulcielo.mx/storage/menu/menu-UEolS.pdf"
           target="_blank"
@@ -595,14 +669,11 @@
 
       <!-- 8. COORDINATION NOTE -->
       <section class="reveal mt-6 pt-5 border-t border-gold/50 flex items-center gap-4 px-2">
-        <!-- Golden Coins Icon -->
         <div class="w-12 h-12 rounded-2xl bg-gold/15 text-gold flex items-center justify-center flex-shrink-0">
           <svg class="w-8 h-8" viewBox="0 0 36 36" fill="none" stroke="#C59B38" stroke-width="2">
-            <!-- Back stack -->
             <ellipse cx="22" cy="11" rx="8" ry="3.2" fill="#FFFDF7"/>
             <path d="M14 11v4c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2v-4"/>
             <path d="M14 15v4c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2v-4"/>
-            <!-- Front stack -->
             <ellipse cx="14" cy="19" rx="8" ry="3.2" fill="#FFFDF7"/>
             <path d="M6 19v4c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2v-4" fill="#FFFDF7"/>
             <path d="M6 23v4c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2v-4" fill="#FFFDF7"/>
@@ -645,11 +716,8 @@
   <!-- Bottom Decorative Waves (Forest Green, Gold & Burgundy) -->
   <div class="fixed bottom-0 left-0 right-0 pointer-events-none z-0">
     <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-14 sm:h-20 md:h-24 preserve-3d" preserveAspectRatio="none">
-      <!-- Forest Green Left Wave -->
       <path d="M0 40 C320 45, 620 95, 920 120 H0 V40 Z" fill="#053322"/>
-      <!-- Gold Ribbon Wave -->
       <path d="M1440 15 C1120 45, 860 95, 580 120 H710 C960 98, 1190 58, 1440 34 V15 Z" fill="url(#bottomGoldGrad)"/>
-      <!-- Burgundy Right Wave -->
       <path d="M1440 32 C1190 56, 955 98, 700 120 H1440 V32 Z" fill="#7A0E22"/>
       <defs>
         <linearGradient id="bottomGoldGrad" x1="580" y1="120" x2="1440" y2="15" gradientUnits="userSpaceOnUse">
@@ -664,24 +732,20 @@
   <!-- Bottom-Left Animated Poinsettia (Nochebuena) -->
   <div class="fixed bottom-0 left-0 w-36 sm:w-52 md:w-64 pointer-events-none z-20 animate-sway-bottom">
     <svg viewBox="0 0 240 220" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-auto drop-shadow-lg">
-      <!-- Green Back Leaves -->
       <path d="M65 135 C45 85, 65 40, 95 25 C115 55, 110 105, 65 135 Z" fill="#135E38" stroke="#083B23" stroke-width="1.5"/>
       <path d="M105 145 C135 105, 185 100, 215 120 C190 150, 145 160, 105 145 Z" fill="#0F4F2E" stroke="#083B23" stroke-width="1.5"/>
       <path d="M110 175 C155 165, 200 185, 225 215 C180 220, 135 205, 110 175 Z" fill="#186E42" stroke="#083B23" stroke-width="1.5"/>
 
-      <!-- Large Red Poinsettia Petals -->
       <path d="M72 150 C30 120, 10 75, 22 42 C58 55, 82 98, 72 150 Z" fill="url(#poinsettiaRed)"/>
       <path d="M78 148 C75 95, 105 55, 142 45 C145 85, 120 128, 78 148 Z" fill="url(#poinsettiaRed)"/>
       <path d="M84 156 C125 132, 175 135, 202 162 C168 185, 122 182, 84 156 Z" fill="url(#poinsettiaRed)"/>
       <path d="M70 158 C32 152, 2 172, -8 202 C28 212, 62 195, 70 158 Z" fill="url(#poinsettiaRed)"/>
       <path d="M78 164 C95 190, 95 215, 75 230 C55 210, 58 182, 78 164 Z" fill="#9E1128"/>
 
-      <!-- Inner Bright Red Petals -->
       <path d="M74 152 C52 125, 48 92, 62 72 C82 90, 86 122, 74 152 Z" fill="#D92341"/>
       <path d="M78 152 C92 120, 120 102, 145 104 C135 130, 108 148, 78 152 Z" fill="#C91C38"/>
       <path d="M72 156 C46 145, 22 150, 8 166 C30 178, 55 174, 72 156 Z" fill="#D92341"/>
 
-      <!-- Golden Center Stamens -->
       <circle cx="75" cy="153" r="5" fill="#F6E7BE" stroke="#C59B38" stroke-width="1.5"/>
       <circle cx="84" cy="157" r="4.5" fill="#E5C168" stroke="#9E761C" stroke-width="1.5"/>
       <circle cx="77" cy="162" r="4.5" fill="#F6E7BE" stroke="#C59B38" stroke-width="1.5"/>
@@ -697,12 +761,11 @@
     </svg>
   </div>
 
-  <!-- Pista MP3 Navideña (We Wish You a Merry Christmas) -->
+  <!-- Pista MP3 Navideña -->
   <audio id="bgChristmasAudio" src="musica_navidad.mp3" autoplay loop preload="auto"></audio>
 
   <!-- FLOATING CHRISTMAS MUSIC PLAYER -->
   <div class="fixed bottom-4 right-4 z-50 flex items-center gap-2 bg-forest/95 backdrop-blur-md text-white px-3.5 py-2.5 rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.3)] border border-gold/50 transition-all duration-300">
-    <!-- Play / Pause Button -->
     <button
       id="musicToggleBtn"
       type="button"
@@ -710,11 +773,9 @@
       class="flex items-center gap-2.5 focus:outline-none group"
     >
       <span class="w-9 h-9 rounded-full bg-gradient-to-br from-gold-light to-gold text-forest-dark flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
-        <!-- Play Icon -->
         <svg id="iconPlay" class="w-4 h-4 ml-0.5" fill="currentColor" viewBox="0 0 24 24">
           <polygon points="5 3 19 12 5 21 5 3" />
         </svg>
-        <!-- Pause Icon (hidden by default) -->
         <svg id="iconPause" class="w-4 h-4 hidden" fill="currentColor" viewBox="0 0 24 24">
           <rect x="6" y="4" width="4" height="16" rx="1" />
           <rect x="14" y="4" width="4" height="16" rx="1" />
@@ -724,7 +785,6 @@
       <div class="text-left pr-1">
         <div class="flex items-center gap-1.5">
           <span id="musicStatusText" class="text-xs font-bold text-gold-light tracking-wide">Música Navideña</span>
-          <!-- Animated Equalizer -->
           <div id="eqBars" class="flex items-end gap-0.5 h-4">
             <span class="bar-1 w-0.5 h-1 bg-gold-light rounded-full"></span>
             <span class="bar-2 w-0.5 h-2 bg-gold-light rounded-full"></span>
@@ -736,7 +796,6 @@
       </div>
     </button>
 
-    <!-- Volume Slider (Visible on tablet/desktop) -->
     <div class="hidden sm:flex items-center pl-2 border-l border-white/15">
       <input
         id="volumeSlider"
@@ -832,7 +891,7 @@
     })();
 
     /**
-     * 3. REPRODUCTOR MP3 NAVIDEÑO (SIN TRONIDOS NI SINTETIZADOR)
+     * 3. REPRODUCTOR MP3 NAVIDEÑO
      */
     const bgAudio = document.getElementById('bgChristmasAudio');
     const toggleBtn = document.getElementById('musicToggleBtn');
@@ -912,9 +971,7 @@
         p.then(() => {
           updatePlayerUI(true);
           cleanupGestureListeners();
-        }).catch(() => {
-          // Mantener listeners activos hasta lograr un toque válido
-        });
+        }).catch(() => {});
       }
     }
 
@@ -927,6 +984,61 @@
     document.addEventListener('pointerdown', unlockAudioOnGesture, true);
     document.addEventListener('touchstart', unlockAudioOnGesture, true);
     document.addEventListener('click', unlockAudioOnGesture, true);
+
+    // Control de apertura elegante por enmedio de la tarjeta (100% cliqueable incluso con zoom)
+    const welcomeCover = document.getElementById('welcomeCover');
+    const centerSealBtn = document.getElementById('centerSealBtn');
+    let coverOpened = false;
+    let touchStartPos = null;
+    let isMultiTouch = false;
+
+    function openInvitationCover(e) {
+      if (coverOpened || !welcomeCover) return;
+      if (e) e.stopPropagation();
+      coverOpened = true;
+      playChristmasMusic();
+      welcomeCover.classList.add('doors-open', 'pointer-events-none');
+      setTimeout(() => {
+        if (welcomeCover && welcomeCover.parentNode) {
+          welcomeCover.remove();
+        }
+      }, 1100);
+    }
+
+    if (welcomeCover && centerSealBtn) {
+      // Clic estándar en el sello o en las puertas
+      centerSealBtn.addEventListener('click', openInvitationCover);
+      welcomeCover.addEventListener('click', openInvitationCover);
+
+      // Manejo táctil robusto en móviles incluso tras hacer pinch-to-zoom
+      welcomeCover.addEventListener('touchstart', (e) => {
+        if (e.touches.length > 1) {
+          isMultiTouch = true;
+          touchStartPos = null;
+          return;
+        }
+        isMultiTouch = false;
+        const t = e.touches[0];
+        touchStartPos = { x: t.clientX, y: t.clientY };
+      }, { passive: true });
+
+      welcomeCover.addEventListener('touchend', (e) => {
+        if (isMultiTouch || !touchStartPos || e.changedTouches.length === 0) {
+          if (e.touches.length === 0) isMultiTouch = false;
+          return;
+        }
+        const t = e.changedTouches[0];
+        const dx = Math.abs(t.clientX - touchStartPos.x);
+        const dy = Math.abs(t.clientY - touchStartPos.y);
+        touchStartPos = null;
+
+        // Si fue un toque (tap) sin arrastrar ni pellizcar, abrir portada e iniciar música
+        if (dx < 18 && dy < 18) {
+          e.preventDefault();
+          openInvitationCover(e);
+        }
+      }, { passive: false });
+    }
   </script>
 </body>
 </html>
